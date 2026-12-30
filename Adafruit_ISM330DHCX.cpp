@@ -15,7 +15,7 @@
 /*!
  *    @brief  Instantiates a new ISM330DHCX class
  */
-Adafruit_ISM330DHCX::Adafruit_ISM330DHCX(void) {}
+Adafruit_ISM330DHCX::Adafruit_ISM330DHCX(void) { has_4000_dps = true; }
 
 bool Adafruit_ISM330DHCX::_init(int32_t sensor_id) {
   // make sure we're talking to the right chip
