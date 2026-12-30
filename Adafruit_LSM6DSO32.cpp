@@ -53,6 +53,25 @@ bool Adafruit_LSM6DSO32::_init(int32_t sensor_id) {
   return true;
 }
 
+/*!
+    @brief  Gets the accelerometer sensitivity for the configured range
+    @returns Sensitivity in milli-g per bit
+*/
+float Adafruit_LSM6DSO32::accelScale(void) {
+  lsm6dso32_accel_range_t accel_range = getAccelRange();
+  float accel_scale = 1; // range is in milli-g per bit!
+  if (accel_range == LSM6DSO32_ACCEL_RANGE_32_G)
+    accel_scale = 0.976;
+  if (accel_range == LSM6DSO32_ACCEL_RANGE_16_G)
+    accel_scale = 0.488;
+  if (accel_range == LSM6DSO32_ACCEL_RANGE_8_G)
+    accel_scale = 0.244;
+  if (accel_range == LSM6DSO32_ACCEL_RANGE_4_G)
+    accel_scale = 0.122;
+
+  return accel_scale;
+}
+
 /******************* Adafruit_Sensor functions *****************/
 /*!
  *     @brief  Updates the measurement data for all sensors simultaneously
@@ -97,16 +116,7 @@ void Adafruit_LSM6DSO32::_read(void) {
   gyroY = rawGyroY * gyro_scale * SENSORS_DPS_TO_RADS / 1000.0;
   gyroZ = rawGyroZ * gyro_scale * SENSORS_DPS_TO_RADS / 1000.0;
 
-  lsm6dso32_accel_range_t accel_range = getAccelRange();
-  float accel_scale = 1; // range is in milli-g per bit!
-  if (accel_range == LSM6DSO32_ACCEL_RANGE_32_G)
-    accel_scale = 0.976;
-  if (accel_range == LSM6DSO32_ACCEL_RANGE_16_G)
-    accel_scale = 0.488;
-  if (accel_range == LSM6DSO32_ACCEL_RANGE_8_G)
-    accel_scale = 0.244;
-  if (accel_range == LSM6DSO32_ACCEL_RANGE_4_G)
-    accel_scale = 0.122;
+  float accel_scale = accelScale(); // range is in milli-g per bit!
   accX = rawAccX * accel_scale * SENSORS_GRAVITY_STANDARD / 1000;
   accY = rawAccY * accel_scale * SENSORS_GRAVITY_STANDARD / 1000;
   accZ = rawAccZ * accel_scale * SENSORS_GRAVITY_STANDARD / 1000;

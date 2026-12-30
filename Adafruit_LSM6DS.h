@@ -214,6 +214,8 @@ protected:
   uint8_t chipID(void);
   uint8_t status(void);
   virtual void _read(void);
+  virtual float accelScale(void);
+  float gyroScale(void);
   virtual bool _init(int32_t sensor_id);
 
   uint16_t _sensorid_accel, ///< ID number for accelerometer
