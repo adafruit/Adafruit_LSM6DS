@@ -223,6 +223,8 @@ protected:
   Adafruit_I2CDevice *i2c_dev = NULL; ///< Pointer to I2C bus interface
   Adafruit_SPIDevice *spi_dev = NULL; ///< Pointer to SPI bus interface
 
+  bool has_4000_dps = false; ///< True if the gyro has a 4000 dps range
+
   float temperature_sensitivity =
       256.0; ///< Temp sensor sensitivity in LSB/degC
   Adafruit_LSM6DS_Temp *temp_sensor = NULL; ///< Temp sensor data object

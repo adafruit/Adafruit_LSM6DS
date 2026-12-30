@@ -415,9 +415,14 @@ lsm6ds_gyro_range_t Adafruit_LSM6DS::getGyroRange(void) {
 /**************************************************************************/
 /*!
     @brief Sets the gyro range.
-    @param new_range The `lsm6ds_gyro_range_t` to set.
+    @param new_range The `lsm6ds_gyro_range_t` to set. 4000 dps is only
+    available on the ISM330DHCX and is ignored on other parts.
 */
 void Adafruit_LSM6DS::setGyroRange(lsm6ds_gyro_range_t new_range) {
+
+  if (new_range == ISM330DHCX_GYRO_RANGE_4000_DPS && !has_4000_dps) {
+    return;
+  }
 
   Adafruit_BusIO_Register ctrl2 = Adafruit_BusIO_Register(
       i2c_dev, spi_dev, ADDRBIT8_HIGH_TOREAD, LSM6DS_CTRL2_G);
