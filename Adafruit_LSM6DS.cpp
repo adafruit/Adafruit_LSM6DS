@@ -188,7 +188,8 @@ bool Adafruit_LSM6DS::begin_SPI(int8_t cs_pin, int8_t sck_pin, int8_t miso_pin,
 /**************************************************************************/
 /*!
     @brief Resets the sensor to its power-on state, clearing all registers and
-   memory
+   memory. The Block Data Update setting is kept. Data rates go back to
+   shutdown and the ranges to 2 g and 250 dps, so set them again afterwards.
 */
 void Adafruit_LSM6DS::reset(void) {
 
@@ -201,11 +202,24 @@ void Adafruit_LSM6DS::reset(void) {
   // Adafruit_BusIO_RegisterBits boot = Adafruit_BusIO_RegisterBits(&ctrl3, 1,
   // 7);
 
+  Adafruit_BusIO_RegisterBits bdu = Adafruit_BusIO_RegisterBits(&ctrl3, 1, 6);
+  bool bdu_enabled = bdu.read();
+
   sw_reset.write(true);
 
-  while (sw_reset.read()) {
+  // the reset takes microseconds; a failed read also looks like a set bit, so
+  // don't wait forever
+  for (uint8_t i = 0; i < 100 && sw_reset.read(); i++) {
     delay(1);
   }
+
+  if (bdu_enabled) {
+    bdu.write(true);
+  }
+
+  // match the power-on ranges
+  accelRangeBuffered = LSM6DS_ACCEL_RANGE_2_G;
+  gyroRangeBuffered = LSM6DS_GYRO_RANGE_250_DPS;
 }
 
 /*!
