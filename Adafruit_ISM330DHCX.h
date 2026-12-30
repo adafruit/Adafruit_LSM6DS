@@ -29,7 +29,7 @@
 class Adafruit_ISM330DHCX : public Adafruit_LSM6DSOX {
 public:
   Adafruit_ISM330DHCX();
-  ~Adafruit_ISM330DHCX(){};
+  ~Adafruit_ISM330DHCX() {}
 
 private:
   bool _init(int32_t sensor_id);

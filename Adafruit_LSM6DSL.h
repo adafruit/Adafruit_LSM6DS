@@ -31,7 +31,7 @@
 class Adafruit_LSM6DSL : public Adafruit_LSM6DS {
 public:
   Adafruit_LSM6DSL();
-  ~Adafruit_LSM6DSL(){};
+  ~Adafruit_LSM6DSL() {}
 
   void enableI2CMasterPullups(bool enable_pullups);
 
